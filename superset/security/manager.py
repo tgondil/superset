@@ -923,6 +923,14 @@ class SupersetSecurityManager(  # pylint: disable=too-many-public-methods
     pyjwt_for_guest_token = _jwt_global_obj
 
     def create_login_manager(self, app: Flask) -> LoginManager:
+        """Create and configure the Flask-Login manager.
+
+        Extends the default FAB login manager by registering a custom request
+        loader that supports guest token authentication for embedded Superset.
+
+        :param app: The Flask application instance
+        :returns: A configured LoginManager with the custom request loader
+        """
         lm = super().create_login_manager(app)
         lm.request_loader(self.request_loader)
         return lm
